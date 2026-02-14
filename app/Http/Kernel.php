@@ -33,6 +33,7 @@ class Kernel extends HttpKernel
             \App\Http\Middleware\EncryptCookies::class,
             \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
             \Illuminate\Session\Middleware\StartSession::class,
+            \App\Http\Middleware\SetLocaleFromSession::class,
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
@@ -64,5 +65,12 @@ class Kernel extends HttpKernel
         'signed' => \App\Http\Middleware\ValidateSignature::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
+        'resolve.store' => \App\Http\Middleware\ResolveStore::class,
+        'require.store' => \App\Http\Middleware\RequireStore::class,
+        'require.store.membership' => \App\Http\Middleware\RequireStoreMembership::class,
+        'resolve.store.path' => \App\Http\Middleware\ResolveStoreFromPath::class,
+        'ensure.store.subscription' => \App\Http\Middleware\EnsureStoreSubscriptionActive::class,
+        'storefront.require_active' => \App\Http\Middleware\StorefrontRequireActive::class,
+        'storefront.track_last_visit' => \App\Http\Middleware\StorefrontTrackLastVisit::class,
     ];
 }

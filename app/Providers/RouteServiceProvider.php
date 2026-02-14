@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Order;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Http\Request;
@@ -26,6 +27,23 @@ class RouteServiceProvider extends ServiceProvider
     {
         RateLimiter::for('api', function (Request $request) {
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
+        });
+
+        // Resolve Order for store-admin: only orders belonging to current store
+        Route::bind('order', function (string $value) {
+            $tenancy = app(\App\Tenancy\Tenancy::class);
+            $storeId = $tenancy->getStoreId();
+            if ($storeId === null) {
+                abort(404, __('Store not found.'));
+            }
+            $order = Order::withoutGlobalScopes()
+                ->where('store_id', $storeId)
+                ->where('id', $value)
+                ->first();
+            if ($order === null) {
+                abort(404, __('Order not found.'));
+            }
+            return $order;
         });
 
         $this->routes(function () {

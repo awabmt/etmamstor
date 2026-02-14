@@ -12,7 +12,17 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        // $schedule->command('inspire')->hourly();
+        $schedule->call(function () {
+            \App\Models\StoreDomain::where('status', 'pending_verification')->each(function ($d) {
+                \App\Jobs\VerifyDomainDnsJob::dispatch($d);
+            });
+        })->hourly();
+
+        $schedule->call(function () {
+            \App\Models\Store::pluck('id')->each(function ($storeId) {
+                \App\Jobs\InventoryLowStockAlertJob::dispatch($storeId);
+            });
+        })->daily();
     }
 
     /**

@@ -59,6 +59,10 @@ return [
 
     'asset_url' => env('ASSET_URL'),
 
+    'platform_domain' => env('PLATFORM_DOMAIN', 'localhost'),
+
+    'store_url_mode' => env('STORE_URL_MODE', null), // null = auto (path when host is localhost/127.0.0.1), 'path', 'subdomain'
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone
@@ -83,7 +87,7 @@ return [
     |
     */
 
-    'locale' => 'en',
+    'locale' => env('APP_LOCALE', 'ar'),
 
     /*
     |--------------------------------------------------------------------------
@@ -109,7 +113,7 @@ return [
     |
     */
 
-    'faker_locale' => 'en_US',
+    'faker_locale' => env('FAKER_LOCALE', 'ar_SA'),
 
     /*
     |--------------------------------------------------------------------------
@@ -164,6 +168,7 @@ return [
          * Application Service Providers...
          */
         App\Providers\AppServiceProvider::class,
+        App\Tenancy\TenancyServiceProvider::class,
         App\Providers\AuthServiceProvider::class,
         // App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
